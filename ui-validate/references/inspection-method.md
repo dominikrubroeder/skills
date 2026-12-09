@@ -42,7 +42,7 @@ Use the technique that fits the yardstick. The list is a toolkit, not a checklis
 - Record a selector, a measured value, a quote, a screenshot reference, or a source file and line for every finding.
 - Prefer numbers over adjectives.
 - Note the viewport and the appearance (light, dark) the evidence belongs to.
-- When a measurement passes, remember it. It belongs in **What works well** and in the conformance counts.
+- When a measurement passes, remember it. Do not report it.
 
 ## Limits
 

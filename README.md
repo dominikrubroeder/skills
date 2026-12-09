@@ -4,6 +4,6 @@ Agent skills for Claude Code, Codex and other agents.
 
 | Skill | What it does |
 | --- | --- |
-| [`interface-validate`](interface-validate/) | Validate the interface (area) against principles, standards and values. |
+| [`ui-validate`](ui-validate/) | Validate an interface area against given, custom principles and values. |
 
-Install: `./install.sh` (see the [skill README](interface-validate/README.md) for usage and options).
+Install: `./install.sh` (see the [skill README](ui-validate/README.md) for usage and options).

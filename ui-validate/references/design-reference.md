@@ -2,7 +2,7 @@
 
 Use this file when a design reference is in play: the user supplied a `DESIGN.md`, or the skill autodetected one in the local directory. A `DESIGN.md` is a markdown document that describes how the interface is designed: tokens, typography, color, spacing, components, layout, motion, imagery, voice. It is a **design reference**, not a principles file. Principles say what good looks like. The design reference says what this interface is supposed to look like.
 
-Compare the interface against it. Report where it matches and where it deviates. Cite the document on every mismatch.
+Compare the interface against it. Report where it deviates. Cite the document on every mismatch.
 
 ## Load the file
 
@@ -80,6 +80,4 @@ Many instances of one deviation (for example the wrong gray on 30 elements) are 
 - In the **Overview** table, fill the "Design ref. deviations" column per domain: the number of findings that have a `Design reference` line.
 - Design reference findings are ordinary findings. They sit under their domain like every other finding: under the page (``Findings on `/path` ``) when the deviation occurs on one page only, and under Across Pages when it occurs on several, with severity from the table above. Do not create a separate group or section for them.
 - On each finding, add a `Design reference` line with the heading path, the line number if known, and the documented value. Put the value you measured in `Evidence`.
-- In **Coverage**, add the **Design reference conformance** table: per `DESIGN.md` section, the counts of Matches, Deviates, Not found, and Unclear.
-- Report what matches. A conformance table with only failures is not a conformance table. Mention strong matches under "What works well".
 - If a design reference was supplied and nothing applies to the checked scope, say so. Do not fill the report with unrelated claims.

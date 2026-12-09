@@ -1,8 +1,8 @@
-> Validate the interface (area) against principles, standards and values: an agent skill for UX engineers and designers that checks a live interface and reports the findings grouped by page, with an overview table first and prioritized actions last.
+# ui-validate
 
-# interface-validate
+> Validate an interface area against given, custom principles and values. A skill for UX engineers and designers that checks a live interface and reports the findings grouped by page, with an overview table first and prioritized actions last.
 
-`interface-validate` is an [Agent Skill](https://agentskills.io/specification) for **Claude Code** and **Codex**. Other agents that read `SKILL.md` folders work too. It opens your interface, checks it against your team's principles (`PRINCIPLES.md`) and design reference (`DESIGN.md`), and writes a report you can act on. Every finding is backed by evidence such as measured contrast ratios, selectors and screenshots.
+`ui-validate` is an [Agent Skill](https://agentskills.io/specification) for **Claude Code** and **Codex**. Other agents that read `SKILL.md` folders work too. It opens your interface, checks it against your team's principles (`PRINCIPLES.md`) and design reference (`DESIGN.md`), and writes a report you can act on. Every finding is backed by evidence such as measured contrast ratios, selectors and screenshots.
 
 ## Usage
 
@@ -10,9 +10,9 @@ Invoke the skill in your agent, and tell it what to check.
 
 | Agent | Invoke with |
 | --- | --- |
-| Claude Code | `/interface-validate` |
-| Codex | `$interface-validate` (or ask in plain language) |
-| Other agents | Ask the agent to "use the interface-validate skill" |
+| Claude Code | `/ui-validate` |
+| Codex | `$ui-validate` (or ask in plain language) |
+| Other agents | Ask the agent to "use the ui-validate skill" |
 
 ### Pick a scope
 
@@ -20,14 +20,14 @@ Give the skill **one** of these:
 
 | Scope | Example | What happens |
 | --- | --- | --- |
-| URL | `/interface-validate https://example.com/selected-works` | Checks that page. |
-| URL path | `/interface-validate /selected-works` | Checks that page on the running site (the skill finds or asks for the base URL). |
-| Focus area | `/interface-validate "main navigation"` | Checks that area, on every page where it appears. |
-| `--holistic` | `/interface-validate --holistic` | Checks all pages. |
+| URL | `/ui-validate https://example.com/selected-works` | Checks that page. |
+| URL path | `/ui-validate /selected-works` | Checks that page on the running site (the skill finds or asks for the base URL). |
+| Focus area | `/ui-validate "main navigation"` | Checks that area, on every page where it appears. |
+| `--holistic` | `/ui-validate --holistic` | Checks all pages. |
 
 If you give no scope, the skill **asks you** for a target URL, a path, or a focus area, and offers `--holistic` as the way to check everything. It never guesses.
 
-You can combine a page with a focus area: `/interface-validate /checkout "payment form"`.
+You can combine a page with a focus area: `/ui-validate /checkout "payment form"`.
 
 ### How the skill finds your principles and design reference
 
@@ -35,7 +35,7 @@ The skill looks for two documents: `PRINCIPLES.md` (principles, standards, value
 
 | Mode | When | Behavior |
 | --- | --- | --- |
-| **Local** | You run the skill from a local directory and give a path, a focus area, or `--holistic` | **Autodetects** `PRINCIPLES.md` and `DESIGN.md` (root, `docs/`, `.interface-validate/`). Asks **only for what is missing**. |
+| **Local** | You run the skill from a local directory and give a path, a focus area, or `--holistic` | **Autodetects** `PRINCIPLES.md` and `DESIGN.md` (root, `docs/`, `.ui-validate/`). Asks **only for what is missing**. |
 | **Remote** | You give a full URL, such as `https://www.example.com`, in your prompt | **Always asks** where the sources are. A file found in the working directory is offered as one choice. |
 
 When the skill asks, you choose how to provide each document:
@@ -63,16 +63,16 @@ Examples:
 
 ```text
 # Local project, everything autodetected
-/interface-validate --holistic
+/ui-validate --holistic
 
 # Local project, one page, with a design reference from GitHub
-/interface-validate /selected-works --design https://github.com/acme/brand/blob/main/DESIGN.md
+/ui-validate /selected-works --design https://github.com/acme/brand/blob/main/DESIGN.md
 
 # Remote site: the skill asks for principles and design reference
-/interface-validate https://www.example.com --holistic
+/ui-validate https://www.example.com --holistic
 
 # Remote site with everything given up front, saved to a file
-/interface-validate https://www.example.com --holistic --principles ./PRINCIPLES.md --no-design --out report.md
+/ui-validate https://www.example.com --holistic --principles ./PRINCIPLES.md --no-design --out report.md
 ```
 
 ### The report
@@ -82,7 +82,7 @@ The report has a fixed structure:
 1. **Overview** at the top: one table row per domain (page), plus an **Across Pages** row, with finding counts per severity, design reference deviations, and the biggest issue. A short key takeaway follows.
 2. **Scope and sources**: what was checked, with which principles and design reference.
 3. **Findings on `<path>`** for each page, then **Findings Across Pages**. Findings are grouped **by domain only**, never by category or severity. A finding that occurs on one page is listed under that page. A finding that occurs on two or more pages (for example in the header) is listed once, under **Across Pages**.
-4. **Coverage**, **What works well**, **Not assessed**.
+4. **Not assessed**.
 5. **Suggested actions** at the **end**, prioritized by impact and mismatch size.
 
 Skeleton:
@@ -132,7 +132,7 @@ Principles say what good looks like. A `DESIGN.md` says what **your** interface 
 
 What you get in the report:
 
-- A **Design reference** column in the overview, and a conformance table per `DESIGN.md` section under **Coverage**.
+- A **Design ref. deviations** column in the overview.
 - Findings that cite the heading and line of the document, the documented value, and the value measured in the interface.
 - A note on which side is probably wrong. A mismatch can mean the interface drifted, or the document is outdated.
 
@@ -181,21 +181,21 @@ By default this **copies** the skill into the global skills directories for **Cl
 
 ### Manually
 
-Copy the folder `interface-validate/` from the repository root into your agent's skills directory.
+Copy the folder `ui-validate/` from the repository root into your agent's skills directory.
 
 | Agent | User-wide | Per project |
 | --- | --- | --- |
-| Claude Code | `~/.claude/skills/interface-validate/` | `.claude/skills/interface-validate/` |
-| Codex | `~/.agents/skills/interface-validate/` | `.agents/skills/interface-validate/` |
-| Codex (older versions) | `~/.codex/skills/interface-validate/` | n/a |
+| Claude Code | `~/.claude/skills/ui-validate/` | `.claude/skills/ui-validate/` |
+| Codex | `~/.agents/skills/ui-validate/` | `.agents/skills/ui-validate/` |
+| Codex (older versions) | `~/.codex/skills/ui-validate/` | n/a |
 
 ```bash
 mkdir -p ~/.claude/skills ~/.agents/skills
-cp -R interface-validate ~/.claude/skills/
-cp -R interface-validate ~/.agents/skills/
+cp -R ui-validate ~/.claude/skills/
+cp -R ui-validate ~/.agents/skills/
 ```
 
-The folder name must stay `interface-validate`. It has to match the `name` in `SKILL.md`.
+The folder name must stay `ui-validate`. It has to match the `name` in `SKILL.md`.
 
 ### Other agents
 
@@ -205,12 +205,12 @@ If your agent has no skills support, add this to its instruction file (for examp
 
 ```markdown
 When asked to validate the interface, read and follow
-`interface-validate/SKILL.md`.
+`ui-validate/SKILL.md`.
 ```
 
 ### Verify the installation
 
-Ask your agent: "Which skills do you have?" and look for `interface-validate`. Or run `/interface-validate` (Claude Code) or `$interface-validate` (Codex). The skill should ask you for a URL, path or focus area.
+Ask your agent: "Which skills do you have?" and look for `ui-validate`. Or run `/ui-validate` (Claude Code) or `$ui-validate` (Codex). The skill should ask you for a URL, path or focus area.
 
 ## Requirements
 
@@ -239,7 +239,7 @@ The skill is read-only. It does not submit forms, create accounts, sign in, or c
 skills/                                      # github.com/dominikrubroeder/skills
 ├── README.md                                # index of the skills in this repository
 ├── install.sh                               # installs the skill into the global skills directories
-└── interface-validate/                      # the skill
+└── ui-validate/                      # the skill
     ├── README.md                            # this file
     ├── SKILL.md                             # the skill: workflow and rules
     ├── agents/

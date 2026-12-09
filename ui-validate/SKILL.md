@@ -1,13 +1,13 @@
 ---
-name: interface-validate
-description: Validate the interface (area) against principles, standards and values.
+name: ui-validate
+description: Validate an interface area against given, custom principles and values
 compatibility: Works best with a browser tool (built-in browser, Chrome extension, or Playwright MCP). Falls back to fetching HTML and reading source code when no browser is available.
 metadata:
   audience: ux-engineers, designers
   version: "3.0.0"
 ---
 
-# interface-validate
+# ui-validate
 
 Validate a live interface, or one area of it, against the principles, standards and values the user provides. Report the findings grouped by domain (page) so a UX engineer or designer can act on them.
 
@@ -101,7 +101,7 @@ Collect everything you still need, and ask for all of it in **one** message. Nev
 
 Skip this part if `--principles` or `--no-principles` settled it.
 
-- **Local mode**: look for a file named `PRINCIPLES.md` (any letter case) in the working directory root, then in `docs/`, then in `.interface-validate/`. If you find one, use it and say so in one line, for example "Using `./PRINCIPLES.md`". If none exists, ask question A.
+- **Local mode**: look for a file named `PRINCIPLES.md` (any letter case) in the working directory root, then in `docs/`, then in `.ui-validate/`. If you find one, use it and say so in one line, for example "Using `./PRINCIPLES.md`". If none exists, ask question A.
 - **Remote mode**: always ask question A. If you found a local `PRINCIPLES.md` in the working directory, offer it as one of the choices. Do not use it unless the user picks it.
 
 **Question A.** Use your structured question tool if you have one, or ask in plain chat:
@@ -117,7 +117,7 @@ Skip this part if `--principles` or `--no-principles` settled it.
 
 Skip this part if `--design` or `--no-design` settled it. A `DESIGN.md` describes how the interface is designed (tokens, typography, components, layout, voice). You compare the interface against it and cite it on mismatches.
 
-- **Local mode**: look for a file named `DESIGN.md` (any letter case) in the working directory root, then in `docs/`, then in `.interface-validate/`. If you find one, use it and say so in one line. If none exists, ask question B.
+- **Local mode**: look for a file named `DESIGN.md` (any letter case) in the working directory root, then in `docs/`, then in `.ui-validate/`. If you find one, use it and say so in one line. If none exists, ask question B.
 - **Remote mode**: always ask question B. If you found a local `DESIGN.md`, offer it as one of the choices. Do not use it unless the user picks it.
 
 **Question B:**
@@ -175,7 +175,7 @@ Then:
 
 ### 6. Inspect
 
-Read `references/inspection-method.md` for how to gather and measure evidence. For each page in scope, and each viewport, check the interface against the prepared yardsticks: the principles that apply, and the design reference claims that apply. Give each design reference claim a status: Matches, Deviates, Not found, Undocumented, or Unclear.
+Read `references/inspection-method.md` for how to gather and measure evidence. For each page in scope, and each viewport, check the interface against the prepared yardsticks: the principles that apply, and the design reference claims that apply. Give each design reference claim a status as you check it: Matches, Deviates, Not found, Undocumented, or Unclear. Only deviations (and claims that are Not found where they should exist) become findings. Undocumented items become observations. Unclear claims go under Not assessed.
 
 Rules for evidence:
 
@@ -186,7 +186,7 @@ Rules for evidence:
   - **Verified**: you measured or observed it directly.
   - **Likely**: strong signal, but you could not fully confirm it (for example in the static fallback).
   - **Needs human review**: subjective or context-dependent. A designer must decide.
-- When a yardstick is met, note it. The report lists what works, not only what fails.
+- When a yardstick is met, move on. Do not write about it in the report.
 
 ### 7. Organize the findings
 
@@ -208,6 +208,8 @@ Rules for evidence:
    | **Minor** | Violation with limited impact or a clear workaround. |
    | **Polish** | Refinement. No principle is broken. |
 
+   Show the **principle verdict** on each finding that rests on a principle: **Fail** (the principle is broken) or **Partial** (met in part). Findings that rest on a design reference claim have no verdict.
+
    If a source states a severity, use it. Design reference deviations follow the severity table in `references/design-reference.md`.
 4. **Order inside a domain** by severity, then by the number of affected locations.
 5. **Observations** (things you noticed that no principle or claim covers) go in a short bullet list at the end of the domain they belong to, or under Across Pages if they apply to several pages. They carry no severity.
@@ -219,10 +221,9 @@ Use the structure in `references/report-template.md`. The order is fixed:
 1. **Overview** at the top: a table with one row per domain (counts per severity, design reference deviations, biggest issue), an **Across Pages** row when it exists, a total row, and a short key takeaway. Always write it, also for a single page.
 2. **Scope and sources**: scope, principles source, design reference source, method, date.
 3. **Findings on `<path>`**: one section per page, titled with the path in code format, for example ``Findings on `/` `` and ``Findings on `/selected-works` ``. In a holistic run, list the home page first, then the pages in navigation order. For a single page, one section. For a focus area, one section per page where the area was checked.
-4. **Findings Across Pages**, when there are any. It comes **last** among the findings, after the last page and before Coverage.
-5. **Coverage** (optional): principle verdicts and the design reference conformance table.
-6. **What works well** and **Not assessed**.
-7. **Suggested actions**: always the **last** section of the report. Nothing follows it.
+4. **Findings Across Pages**, when there are any. It comes **last** among the findings, after the last page and before Not assessed.
+5. **Not assessed**.
+6. **Suggested actions**: always the **last** section of the report. Nothing follows it.
 
 Rules:
 
@@ -242,7 +243,7 @@ Before you send the report, check it:
 - The overview counts match the findings: every finding is counted once, in the row of the domain where it is listed.
 - All findings sit under either a `Findings on <path>` heading or `Findings Across Pages`, and there is no other grouping.
 - Each finding is listed exactly once. Findings that occur on several pages are under Across Pages only.
-- Every finding has an ID, a principle ID or a `Design reference` line, a location, evidence, a confidence level, a severity, and a recommendation.
+- Every finding has an ID, a principle ID with its verdict or a `Design reference` line, a location, evidence, a confidence level, a severity, and a recommendation.
 - No finding rests on a check that is not in the provided sources.
 - Every suggested action names the finding IDs it resolves, and has an impact and a mismatch label.
 - Nothing is reported from guesswork. If you could not check something, it is under "Not assessed".

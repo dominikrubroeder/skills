@@ -1,6 +1,6 @@
 # Interface principles
 
-Copy this file to your project as `PRINCIPLES.md` (in the project root, in `docs/`, or in `.interface-validate/`) and replace the examples with your own. `interface-validate` finds it automatically when you run it in that directory. You can also pass it with `--principles <file or url>`, paste its content into the chat, or host it at a public URL.
+Copy this file to your project as `PRINCIPLES.md` (in the project root, in `docs/`, or in `.ui-validate/`) and replace the examples with your own. `ui-validate` finds it automatically when you run it in that directory. You can also pass it with `--principles <file or url>`, paste its content into the chat, or host it at a public URL.
 
 Keep it short. Ten sharp principles beat forty vague ones. Every principle needs an ID so findings can cite it.
 

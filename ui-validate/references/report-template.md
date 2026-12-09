@@ -31,7 +31,7 @@ Confidence: **Verified**, **Likely**, **Needs human review**.
 Notes for the table:
 - Every finding is counted once, in the row of the domain where it is listed. The total row is the sum of the rows.
 - The **Across Pages** row holds findings that occur on two or more pages. Leave the row out when there are none, and in single-page runs.
-- "Design ref. deviations" counts the findings that have a `Design reference` line. The matches go in the Coverage section. Drop the column when no design reference was used.
+- "Design ref. deviations" counts the findings that have a `Design reference` line. Drop the column when no design reference was used.
 - For a single page, keep the table with one row plus the total row.
 
 ## Scope and sources
@@ -47,7 +47,7 @@ Notes for the table:
 
 ### F-01 · [Minor] <Short title of a finding that occurs on this page only>
 
-- **Principle:** `P-04`
+- **Principle:** `P-04` <Principle title> · Verdict: Partial
 - **Where:** <selector or component, viewport>
 - **Evidence:** <measurement, quote, or screenshot reference>
 - **Confidence:** Needs human review
@@ -70,7 +70,7 @@ Notes for the table:
 
 ### F-03 · [Major] <Short title of the issue>
 
-- **Principle:** `P-02` <the principle ID from the source. Omit for a design reference finding.>
+- **Principle:** `P-02` <Principle title from the source> · Verdict: Fail <Omit this line for a design reference finding.>
 - **Pages:** `/`, `/selected-works`, `/about`
 - **Where:** <selector or component> <with the evidence per page, for example: `/`: 103×32 px; `/about`: 103×32 px>
 - **Design reference:** `DESIGN.md › Typography › Headings` (L42): "H1 is 48/56, Inter 600" <only for design reference findings>
@@ -82,29 +82,6 @@ Notes for the table:
 **Observations**
 
 - <Something no principle or claim covers that applies to several pages. No severity.>
-
-## Coverage
-
-<Optional. Two small tables, only when they add information.>
-
-**Principle verdicts**
-
-| Principle | Verdict | Findings |
-| --- | --- | --- |
-| P-01 One primary action per view | Partial | F-01, F-03 |
-
-Verdicts: Pass, Partial, Fail, Not assessed.
-
-**Design reference conformance**
-
-| `DESIGN.md` section | Matches | Deviates | Not found | Unclear |
-| --- | --- | --- | --- | --- |
-| Color | 12 | 2 | 0 | 0 |
-| Typography | 8 | 1 | 1 | 0 |
-
-## What works well
-
-- <Specific strengths worth keeping. Cite principle IDs or `DESIGN.md` sections where relevant.>
 
 ## Not assessed
 
@@ -158,7 +135,7 @@ Rules:
 
 ## Notes
 
-**Domain headings:** use the exact form ``Findings on `/path` `` for a page, and ``Findings Across Pages`` for the shared domain. The home page is `/`. In a holistic run, list the home page first, then the pages in the order of the main navigation, and Across Pages last (after the last page, before Coverage).
+**Domain headings:** use the exact form ``Findings on `/path` `` for a page, and ``Findings Across Pages`` for the shared domain. The home page is `/`. In a holistic run, list the home page first, then the pages in the order of the main navigation, and Across Pages last (after the last page, before Not assessed).
 
 **Where a finding goes:** a finding that occurs on one page only goes under that page. A finding that occurs on two or more pages goes under Across Pages, with the evidence for each page. Never list a finding twice. Observations follow the same rule.
 
@@ -167,6 +144,8 @@ Rules:
 **Finding IDs:** `F-01`, `F-02`, … numbered once for the whole report, in the order the findings appear in the report.
 
 **Order inside a domain:** by severity, then by the number of affected locations. The category (accessibility, consistency, and so on) is not a heading. It appears only in the `Principle` label, through the check ID.
+
+**Principle verdict:** every finding that rests on a principle shows the verdict on its `Principle` line. **Fail**: the principle is broken. **Partial**: the principle is met in part. Findings that rest on a design reference claim have no verdict.
 
 **Yardsticks:** cite principles by ID (`P-01`) and design reference claims on a `Design reference` line. A finding needs one of them. Things you noticed that no principle or claim covers go under **Observations** at the end of the domain and carry no severity.
 

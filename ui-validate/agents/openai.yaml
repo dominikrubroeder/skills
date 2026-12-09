@@ -1,0 +1,7 @@
+interface:
+  display_name: "Interface Validate"
+  short_description: "Validate an interface area against given, custom principles and values"
+  default_prompt: "Use $ui-validate to check my interface. Ask me for a target URL, path or focus area, or run --holistic."
+
+policy:
+  allow_implicit_invocation: true

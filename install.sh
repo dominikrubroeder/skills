@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install the interface-validate skill for Claude Code, Codex, or any agent
+# Install the ui-validate skill for Claude Code, Codex, or any agent
 # that reads Agent Skills (a folder with a SKILL.md).
 #
 # Usage:
@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-SKILL_NAME="interface-validate"
+SKILL_NAME="ui-validate"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE="$SCRIPT_DIR/$SKILL_NAME"
 
