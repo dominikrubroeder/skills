@@ -1,6 +1,6 @@
 ---
 name: ui-validate
-description: Validate an interface area against given, custom principles and values
+description: Validate an interface area against given custom principles
 compatibility: Works best with a browser tool (built-in browser, Chrome extension, or Playwright MCP). Falls back to fetching HTML and reading source code when no browser is available.
 metadata:
   audience: ux-engineers, designers

@@ -1,6 +1,6 @@
 # ui-validate
 
-> Validate an interface area against given, custom principles and values. A skill for UX engineers and designers that checks a live interface and reports the findings grouped by page, with an overview table first and prioritized actions last.
+> Validate an interface area against given custom principles. A skill for UX engineers and designers that checks a live interface and reports the findings grouped by page, with an overview table first and prioritized actions last.
 
 `ui-validate` is an [Agent Skill](https://agentskills.io/specification) for **Claude Code** and **Codex**. Other agents that read `SKILL.md` folders work too. It opens your interface, checks it against your team's principles (`PRINCIPLES.md`) and design reference (`DESIGN.md`), and writes a report you can act on. Every finding is backed by evidence such as measured contrast ratios, selectors and screenshots.
 
