@@ -1,0 +1,7 @@
+interface:
+  display_name: "UX Reasoning"
+  short_description: "Connect UX suggestions to context, sources, and studies"
+  default_prompt: "Use $ux-reasoning to ground this UX suggestion in the current task context, link relevant sources, and recommend a study method only if evidence is missing."
+
+policy:
+  allow_implicit_invocation: true

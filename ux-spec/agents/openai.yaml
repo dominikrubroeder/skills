@@ -1,0 +1,7 @@
+interface:
+  display_name: "UX Spec"
+  short_description: "Write an implementation specification for a UX proposal"
+  default_prompt: "Use $ux-spec to turn a UX proposal and short implementation notes into an implementation specification in the supplied Figma specification file."
+
+policy:
+  allow_implicit_invocation: true

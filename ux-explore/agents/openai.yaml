@@ -1,0 +1,7 @@
+interface:
+  display_name: "UX Explore"
+  short_description: "Explore UX directions visually in Figma"
+  default_prompt: "Use $ux-explore to create 3–5 visual UX directions, compare their trade-offs, recommend one, and refine the selected direction through three rounds."
+
+policy:
+  allow_implicit_invocation: true

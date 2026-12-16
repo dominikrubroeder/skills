@@ -1,0 +1,7 @@
+interface:
+  display_name: "UX Audit"
+  short_description: "Audit a user flow, prove findings and plan small fixes"
+  default_prompt: "Use $ux-audit to review my user flow. Ask me for the scope and whether to run a generic audit or check against my own principles."
+
+policy:
+  allow_implicit_invocation: true
